@@ -1,43 +1,29 @@
-# TATA Trading Prototype
+# TATA — Trade Automation & Terminal Assistant
 
-A small NSE/BSE chart and EMA-scanner prototype. It has one FastAPI backend and
-one Next.js frontend; it is not intended for live trading or production use.
+> **Safety status: scaffold only.** The repository has a market-data/dashboard prototype. The foundation below describes and scaffolds the target architecture; it does not add live trading or a live broker adapter.
 
-## Structure
+## Start here
 
-```text
-backend/   FastAPI app and Python dependencies
-frontend/  Next.js app and UI components
-docs/      API notes and prototype status
-```
+- [Architecture, repository structure, API contracts, and UI plan](docs/ARCHITECTURE.md)
+- [Local stack and environment variables](.env.example)
+- [Milestones and production-hardening roadmap](docs/ROADMAP.md)
+- [API contract baseline](docs/API.md)
 
-## Run locally (PowerShell)
+## Local infrastructure
 
-From the repository root:
+1. Copy `.env.example` to `.env`. Replace development-only values before exposing any service; never commit `.env`.
+2. Start with `docker compose up --build`.
+3. API: `http://localhost:8000/docs`; existing UI: `http://localhost:3000`.
+4. Apply migrations: `docker compose exec backend alembic -c alembic.ini upgrade head`.
+5. Ollama is optional and requires `--profile ai`; pull a model explicitly after starting it.
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r backend\requirements.txt
-python -m uvicorn main:app --app-dir backend --reload --port 8000
-```
+The current UI is Next.js, not the planned Vite application. Compose and migration scaffolding are a starting point, not a claim that the full product is implemented. The existing market-data provider is not guaranteed real-time or authorized for production use.
 
-In a second PowerShell window:
+## Safety boundaries
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+- `TRADING_MODE=paper` and `LIVE_TRADING_ENABLED=false` are the defaults.
+- No broker credentials or live broker adapter are included.
+- The Ollama model is an untrusted research assistant. It must not receive broker credentials or direct order tools.
+- Live trading must remain disabled until a separately reviewed execution adapter enforces authenticated human approval, risk checks, auditability, idempotency, reconciliation, and kill-switch behavior.
 
-Open `http://localhost:3000/dashboard`. The frontend uses the API at
-`http://localhost:8000`.
-
-## Market data
-
-Charts and scans use Yahoo Finance through `yfinance` for Indian exchange
-symbols (`.NS` for NSE and `.BO` for BSE). No API key is required. Availability,
-history, and update timing are controlled by that provider; this is not a
-guaranteed real-time feed.
-
-See [the API and prototype notes](docs/API.md).
+See the [go-live checklist](docs/ROADMAP.md#go-live-checklist) before any live-trading work.
