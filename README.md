@@ -1,12 +1,13 @@
 # TATA — Trade Automation & Terminal Assistant
 
-> **Safety status: scaffold only.** The repository has a market-data/dashboard prototype. The foundation below describes and scaffolds the target architecture; it does not add live trading or a live broker adapter.
+> **Safety status: scaffold only.** The repository has a market-data/dashboard prototype. The architecture documentation and local infrastructure are foundations; they do not add live trading or a live broker adapter.
 
 ## Start here
 
 - [Architecture, repository structure, API contracts, and UI plan](docs/ARCHITECTURE.md)
 - [Local stack and environment variables](.env.example)
 - [Milestones and production-hardening roadmap](docs/ROADMAP.md)
+- [Netlify frontend deployment setup](docs/NETLIFY.md)
 - [API contract baseline](docs/API.md)
 
 ## Local infrastructure
